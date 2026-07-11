@@ -26,37 +26,34 @@ contract — and the leaderboard that measures those vendors on a level field.
 
 ## Start here
 
-| Repo | What it is |
+All OpenGuardrails source now lives in one monorepo:
+[**openguardrails/openguardrails**](https://github.com/openguardrails/openguardrails).
+Use one issue tracker, one pull-request workflow, and one checkout for
+cross-component changes.
+
+| Component | Source |
 |---|---|
-| [**openguardrails**](https://github.com/openguardrails/openguardrails) | The normative spec: `GuardEvent`, `Verdict`, provenance, guard-context, composition, taxonomy — plus conformance & governance. |
-| [**openguardrails-examples**](https://github.com/openguardrails/openguardrails-examples) | Runnable proof + the index of every integration. `pip install openguardrails && python3 demo.py`. |
-| [**openguardrails-bench**](https://github.com/openguardrails/openguardrails-bench) | The neutral detector leaderboard. |
-| [**openguardrails-gateway**](https://github.com/openguardrails/openguardrails-gateway) | Reference service for the **gateway** altitude — terminate OpenAI/Anthropic, enforce on the wire. |
-
-## SDKs (core runtime)
-
-The core runtime, one per language. Every agent integration is its own
-`openguardrails-instrumentation-<agent>` repo (below) and depends on the core.
-
-| SDK | Core package |
-|---|---|
-| [**openguardrails-js**](https://github.com/openguardrails/openguardrails-js) | `@openguardrails/core` (npm) |
-| [**openguardrails-python**](https://github.com/openguardrails/openguardrails-python) | `openguardrails` (PyPI) |
+| Protocol specification and schemas | [`specification/`](https://github.com/openguardrails/openguardrails/tree/main/specification) · [`schema/`](https://github.com/openguardrails/openguardrails/tree/main/schema) |
+| Python runtime (`openguardrails`) | [`packages/python/`](https://github.com/openguardrails/openguardrails/tree/main/packages/python) |
+| JS/TS runtime (`@openguardrails/core`) | [`packages/javascript/`](https://github.com/openguardrails/openguardrails/tree/main/packages/javascript) |
+| Neutral benchmark and leaderboard | [`benchmarks/`](https://github.com/openguardrails/openguardrails/tree/main/benchmarks) |
+| Runnable examples | [`examples/`](https://github.com/openguardrails/openguardrails/tree/main/examples) |
+| Reference gateway | [`services/gateway/`](https://github.com/openguardrails/openguardrails/tree/main/services/gateway) |
+| Agent skill | [`skills/openguardrails/`](https://github.com/openguardrails/openguardrails/tree/main/skills/openguardrails) |
+| Website | [`website/`](https://github.com/openguardrails/openguardrails/tree/main/website) |
 
 ## Integrations — three altitudes, one policy
 
-Every integration is a dedicated `openguardrails-instrumentation-<target>` repo,
-so it's discoverable by name. Find yours:
-
-| Altitude | Target | Repo |
+| Altitude | Target | Source |
 |---|---|---|
-| **Agent hook** | Claude Code | [openguardrails-instrumentation-claude-code](https://github.com/openguardrails/openguardrails-instrumentation-claude-code) |
-| | Codex | [openguardrails-instrumentation-codex](https://github.com/openguardrails/openguardrails-instrumentation-codex) |
-| | opencode | [openguardrails-instrumentation-opencode](https://github.com/openguardrails/openguardrails-instrumentation-opencode) |
-| | OpenClaw | [openguardrails-instrumentation-openclaw](https://github.com/openguardrails/openguardrails-instrumentation-openclaw) |
-| | Hermes | [openguardrails-instrumentation-hermes](https://github.com/openguardrails/openguardrails-instrumentation-hermes) |
-| **Sandbox** | Anthropic srt (personal) · NVIDIA OpenShell (multi-tenant) | [openguardrails-instrumentation-hermes](https://github.com/openguardrails/openguardrails-instrumentation-hermes) › `sandbox/` |
-| **Gateway** | OpenAI · Anthropic · MCP | [openguardrails-gateway](https://github.com/openguardrails/openguardrails-gateway) |
+| **Agent hook** | Claude Code | [`integrations/claude-code`](https://github.com/openguardrails/openguardrails/tree/main/integrations/claude-code) |
+| | Codex | [`integrations/codex`](https://github.com/openguardrails/openguardrails/tree/main/integrations/codex) |
+| | opencode | [`integrations/opencode`](https://github.com/openguardrails/openguardrails/tree/main/integrations/opencode) |
+| | OpenClaw | [`integrations/openclaw`](https://github.com/openguardrails/openguardrails/tree/main/integrations/openclaw) |
+| | Hermes | [`integrations/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/hermes) |
+| | LangGraph | [`integrations/langgraph`](https://github.com/openguardrails/openguardrails/tree/main/integrations/langgraph) |
+| **Sandbox** | Anthropic srt · NVIDIA OpenShell | [`integrations/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/hermes) |
+| **Gateway** | OpenAI · Anthropic | [`services/gateway`](https://github.com/openguardrails/openguardrails/tree/main/services/gateway) |
 
 ## Two domains, one contract
 
@@ -75,8 +72,8 @@ so it's discoverable by name. Find yours:
 4. **Defense in depth.** Gateway, agent hook, and sandbox observe one action,
    correlated by `guard_id`.
 
-> 🚧 Pivot in progress: OGR is moving from an open-source guardrail *product* to
-> this protocol + benchmark *infrastructure*. Existing product repos remain
-> available during the transition.
+The former component repositories are retained as read-only archives so old
+links and release history continue to resolve. New development happens in the
+monorepo.
 
 Apache-2.0 · [openguardrails.com](https://openguardrails.com) · Discord / Telegram in repos.
