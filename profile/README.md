@@ -34,26 +34,27 @@ cross-component changes.
 | Component | Source |
 |---|---|
 | Protocol specification and schemas | [`specification/`](https://github.com/openguardrails/openguardrails/tree/main/specification) · [`schema/`](https://github.com/openguardrails/openguardrails/tree/main/schema) |
-| Python runtime (`openguardrails`) | [`packages/python/`](https://github.com/openguardrails/openguardrails/tree/main/packages/python) |
-| JS/TS runtime (`@openguardrails/core`) | [`packages/javascript/`](https://github.com/openguardrails/openguardrails/tree/main/packages/javascript) |
+| Python core runtime (`openguardrails`) | [`packages/python/`](https://github.com/openguardrails/openguardrails/tree/main/packages/python) |
+| JS/TS core runtime (`@openguardrails/core`) | [`packages/javascript/`](https://github.com/openguardrails/openguardrails/tree/main/packages/javascript) |
 | Neutral benchmark and leaderboard | [`benchmarks/`](https://github.com/openguardrails/openguardrails/tree/main/benchmarks) |
 | Runnable examples | [`examples/`](https://github.com/openguardrails/openguardrails/tree/main/examples) |
-| Reference gateway | [`services/gateway/`](https://github.com/openguardrails/openguardrails/tree/main/services/gateway) |
+| Gateway-hook integration example | [`integrations/gateway/openai-anthropic/`](https://github.com/openguardrails/openguardrails/tree/main/integrations/gateway/openai-anthropic) |
 | Agent skill | [`skills/openguardrails/`](https://github.com/openguardrails/openguardrails/tree/main/skills/openguardrails) |
 | Website | [`website/`](https://github.com/openguardrails/openguardrails/tree/main/website) |
 
-## Integrations — three altitudes, one policy
+## Integration categories
 
-| Altitude | Target | Source |
+| Category | Target | Source |
 |---|---|---|
-| **Agent hook** | Claude Code | [`integrations/claude-code`](https://github.com/openguardrails/openguardrails/tree/main/integrations/claude-code) |
-| | Codex | [`integrations/codex`](https://github.com/openguardrails/openguardrails/tree/main/integrations/codex) |
-| | opencode | [`integrations/opencode`](https://github.com/openguardrails/openguardrails/tree/main/integrations/opencode) |
-| | OpenClaw | [`integrations/openclaw`](https://github.com/openguardrails/openguardrails/tree/main/integrations/openclaw) |
-| | Hermes | [`integrations/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/hermes) |
-| | LangGraph | [`integrations/langgraph`](https://github.com/openguardrails/openguardrails/tree/main/integrations/langgraph) |
-| **Sandbox** | Anthropic srt · NVIDIA OpenShell | [`integrations/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/hermes) |
-| **Gateway** | OpenAI · Anthropic | [`services/gateway`](https://github.com/openguardrails/openguardrails/tree/main/services/gateway) |
+| **Agent hook** | Claude Code | [`integrations/agent/claude-code`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/claude-code) |
+| | Codex | [`integrations/agent/codex`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/codex) |
+| | opencode | [`integrations/agent/opencode`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/opencode) |
+| | OpenClaw | [`integrations/agent/openclaw`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/openclaw) |
+| | Hermes | [`integrations/agent/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/hermes) |
+| | LangGraph | [`integrations/agent/langgraph`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/langgraph) |
+| **Gateway hook** | OpenAI · Anthropic | [`integrations/gateway/openai-anthropic`](https://github.com/openguardrails/openguardrails/tree/main/integrations/gateway/openai-anthropic) |
+| **Sandbox hook** | Anthropic srt · NVIDIA OpenShell | [`integrations/sandbox`](https://github.com/openguardrails/openguardrails/tree/main/integrations/sandbox) — standalone examples planned |
+| **eBPF** | Kernel process · filesystem · network events | [`integrations/ebpf`](https://github.com/openguardrails/openguardrails/tree/main/integrations/ebpf) — planned |
 
 ## Two domains, one contract
 
