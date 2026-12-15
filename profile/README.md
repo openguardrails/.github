@@ -1,80 +1,29 @@
-<div align="center">
+# Open source guardrails for any AI agent.
 
-# OpenGuardrails
+**Write a policy once. Enforce it across your agents, tools, and workflows.**
 
-**The vendor-neutral protocol for AI agent safety & security — and the neutral benchmark that ranks the vendors.**
+[Quickstart](https://openguardrails.com/docs/quickstart/) · [Source code](https://github.com/openguardrails/openguardrails) · [Documentation](https://openguardrails.com/docs/) · [Roadmap](https://github.com/openguardrails/openguardrails/blob/main/ROADMAP.md)
 
-Integrate safety & security once, enforce it across every agent, sandbox, and LLM — instead of wiring every vendor to every tool by hand.
+OpenGuardrails lets you control what models see and what agents can do from one console.
 
-</div>
+## One refund policy, two ways to call a tool
 
----
+A support agent can issue a refund through a built-in tool or an MCP server. Set a $500 limit once. OpenGuardrails checks both the model’s proposed tool call and the request to the MCP server. If the agent tries to refund $600, it gets an explanation and can offer the customer another option.
 
-OGR is **not a guardrail product**. It is the standard that lets any agent, any
-sandbox, and any LLM protocol talk to any safety/security vendor through one
-contract — and the leaderboard that measures those vendors on a level field.
+[![OpenGuardrails console showing the refund limit alongside secret redaction and prompt injection policies, using sample data](https://raw.githubusercontent.com/openguardrails/openguardrails/main/docs/screenshots/guardrails.png)](https://openguardrails.com/docs/policies/)
 
-- We define the **wire** (events, verdicts, provenance, correlation, composition).
-- We **referee** the benchmark.
-- We do **not** build detection capability — vendors compete behind the contract.
+## What you can control
 
-```
-   agents  ─┐                                   ┌─ detectors (config OR model)
-  sandboxes ├──▶  OGR contract + composition  ◀─┤  ranked by openguardrails-bench
-  LLM proto ┘                                   └─ your own rules
-```
+| Component | What you can do |
+| --- | --- |
+| [Gateway](https://openguardrails.com/docs/llm/) | Route requests to model providers and inspect prompts, responses, and tool calls together. |
+| [Guardrails](https://openguardrails.com/docs/policies/) | Redact secrets before they reach a model and check tool results for prompt injection. |
+| [Permissions](https://openguardrails.com/docs/permissions/) | Allow or deny tool calls, or require a person to approve a single call. |
+| [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Run commands in isolated environments with time and resource limits. |
+| [Edge](https://openguardrails.com/docs/edge/) | Choose which AI apps and MCP servers can connect on enrolled devices. |
 
-## Start here
+## Try it locally
 
-All OpenGuardrails source now lives in one monorepo:
-[**openguardrails/openguardrails**](https://github.com/openguardrails/openguardrails).
-Use one issue tracker, one pull-request workflow, and one checkout for
-cross-component changes.
+Follow the [Docker quickstart](https://openguardrails.com/docs/quickstart/) to start the gateway and test a policy with one allowed request and one blocked request. You only need Docker and curl. No model API key is required.
 
-| Component | Source |
-|---|---|
-| Protocol specification and schemas | [`specification/`](https://github.com/openguardrails/openguardrails/tree/main/specification) · [`schema/`](https://github.com/openguardrails/openguardrails/tree/main/schema) |
-| Python core runtime (`openguardrails`) | [`packages/python/`](https://github.com/openguardrails/openguardrails/tree/main/packages/python) |
-| JS/TS core runtime (`@openguardrails/core`) | [`packages/javascript/`](https://github.com/openguardrails/openguardrails/tree/main/packages/javascript) |
-| Neutral benchmark and leaderboard | [`benchmarks/`](https://github.com/openguardrails/openguardrails/tree/main/benchmarks) |
-| Runnable examples | [`examples/`](https://github.com/openguardrails/openguardrails/tree/main/examples) |
-| Gateway-hook integration example | [`integrations/gateway/openai-anthropic/`](https://github.com/openguardrails/openguardrails/tree/main/integrations/gateway/openai-anthropic) |
-| Agent skill | [`skills/openguardrails/`](https://github.com/openguardrails/openguardrails/tree/main/skills/openguardrails) |
-| Website | [`website/`](https://github.com/openguardrails/openguardrails/tree/main/website) |
-
-## Integration categories
-
-| Category | Target | Source |
-|---|---|---|
-| **Agent hook** | Claude Code | [`integrations/agent/claude-code`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/claude-code) |
-| | Codex | [`integrations/agent/codex`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/codex) |
-| | opencode | [`integrations/agent/opencode`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/opencode) |
-| | OpenClaw | [`integrations/agent/openclaw`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/openclaw) |
-| | Hermes | [`integrations/agent/hermes`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/hermes) |
-| | LangGraph | [`integrations/agent/langgraph`](https://github.com/openguardrails/openguardrails/tree/main/integrations/agent/langgraph) |
-| **Gateway hook** | OpenAI · Anthropic | [`integrations/gateway/openai-anthropic`](https://github.com/openguardrails/openguardrails/tree/main/integrations/gateway/openai-anthropic) |
-| **Sandbox hook** | Anthropic srt · NVIDIA OpenShell | [`integrations/sandbox`](https://github.com/openguardrails/openguardrails/tree/main/integrations/sandbox) — standalone examples planned |
-| **eBPF** | Kernel process · filesystem · network events | [`integrations/ebpf`](https://github.com/openguardrails/openguardrails/tree/main/integrations/ebpf) — planned |
-
-## Two domains, one contract
-
-- **Safety** — harmful content/behavior, judged at the content boundary.
-- **Security** — system compromise (injection, malicious commands, exfiltration,
-  sandbox escape, supply chain), judged on actions & data flow and compilable
-  into the sandbox.
-
-## Principles
-
-1. **Neutral.** The protocol is open and foundation-governed; the benchmark is a
-   referee, not a contestant.
-2. **Standardize the boundary, not the brains.** Detection stays competitive.
-3. **Provenance-first.** The dangerous thing is usually untrusted input causing a
-   privileged action — so trust labels are a core field, not an add-on.
-4. **Defense in depth.** Gateway, agent hook, and sandbox observe one action,
-   correlated by `guard_id`.
-
-The former component repositories are retained as read-only archives so old
-links and release history continue to resolve. New development happens in the
-monorepo.
-
-Apache-2.0 · [openguardrails.com](https://openguardrails.com) · Discord / Telegram in repos.
+To contribute, [browse open issues](https://github.com/openguardrails/openguardrails/issues) or [open a pull request](https://github.com/openguardrails/openguardrails/pulls).
